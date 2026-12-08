@@ -153,6 +153,9 @@ jobs:
           context: backend
           load: true
           tags: narrative-mind-api:ci
+          # A cached `apt-get upgrade` layer never sees new Debian fixes, so always
+          # rebuild the runtime stage. The builder stage stays cached.
+          no-cache-filters: runtime
           cache-from: type=gha,scope=backend-image
           cache-to: type=gha,scope=backend-image,mode=max
 
